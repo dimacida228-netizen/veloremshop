@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloremshop | Мастерская и Магазин</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff0000; --bg: #0a0a0a; --card: #161616; --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        body { margin: 0; background: var(--bg); color: white; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        
+        .page { display: none; min-height: 100vh; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: #000; border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-family: 'Oswald'; font-size: 26px; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+
+        /* Кнопки */
+        .btn-main { background: var(--accent); border: none; color: white; padding: 12px 24px; cursor: pointer; font-family: 'Oswald'; transition: var(--transition); border-radius: 4px; text-decoration: none; }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--accent); }
+        .btn-back { background: #222; border: 1px solid #444; color: white; padding: 10px 20px; cursor: pointer; font-family: 'Oswald'; margin: 20px 5%; border-radius: 5px; }
+
+        /* Герой и Форма */
+        .hero { min-height: calc(100vh - 80px); background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1532298229144-0ee05165237b?q=80&w=2071') center/cover; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .form-box { background: rgba(15, 15, 15, 0.98); width: 100%; max-width: 480px; padding: 35px; border-radius: 12px; border: 1px solid #333; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .input-group { margin-bottom: 15px; }
+        .input-group input, .input-group textarea { width: 100%; padding: 14px; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        
+        .transport-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+        .tile input { display: none; }
+        .tile-content { background: #1a1a1a; padding: 15px; text-align: center; cursor: pointer; border: 1px solid #333; transition: var(--transition); border-radius: 8px; }
+        .tile-content i { display: block; font-size: 22px; margin-bottom: 6px; color: #555; }
+        .tile input:checked + .tile-content { background: var(--accent); border-color: var(--accent); color: white; transform: translateY(-3px); }
+        .tile input:checked + .tile-content i { color: white; }
+
+        /* Сетки категорий */
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; padding: 10px 5% 40px; }
+        .cat-card { background: var(--card); border: 1px solid #222; padding: 35px 20px; text-align: center; border-radius: 12px; cursor: pointer; transition: var(--transition); }
+        .cat-card:hover { border-color: var(--accent); background: #1f1f1f; transform: translateY(-5px); }
+        .cat-card i { font-size: 38px; color: var(--accent); margin-bottom: 12px; }
+        .cat-card h3 { font-family: 'Oswald'; margin: 0; font-size: 20px; text-transform: uppercase; }
+
+        /* Карточки товаров */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; padding: 10px 5% 50px; }
+        .product-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid #222; transition: var(--transition); }
+        .product-card img { width: 100%; height: 240px; object-fit: cover; background: #222; }
+        .product-info { padding: 20px; }
+        .price { font-family: 'Oswald'; font-size: 22px; color: var(--accent); margin: 8px 0; }
+        .buy-btn { display: block; background: #0088cc; color: white; text-align: center; padding: 14px; text-decoration: none; border-radius: 6px; font-family: 'Oswald'; font-size: 16px; transition: 0.3s; }
+        .buy-btn:hover { background: #00aaff; }
+
+        /* Соцсети */
+        .socials { display: flex; justify-content: center; gap: 20px; margin-top: 30px; border-top: 1px solid #222; padding-top: 25px; }
+        .socials a { color: #888; font-size: 26px; transition: var(--transition); }
+        .socials a:hover { color: var(--accent); transform: translateY(-5px); }
+    </style>
+</head>
+<body>
+
+    <section id="repair-page" class="page active">
+        <header>
+            <div class="logo">VELO<span>REM</span>SHOP</div>
+            <button class="btn-main" onclick="showPage('shop-main')">МАГАЗИН ➔</button>
+        </header>
+        <div class="hero">
+            <div class="form-box">
+                <h2 style="font-family: Oswald; text-align: center; margin-top: 0;">ЗАПИСЬ НА РЕМОНТ</h2>
+                <form id="serviceForm">
+                    <div class="input-group"><input type="text" placeholder="ВАШЕ ИМЯ" required></div>
+                    <div class="input-group"><input type="tel" placeholder="+380..." required></div>
+                    <div class="transport-tiles">
+                        <label class="tile"><input type="radio" name="tr" checked><div class="tile-content"><i class="fas fa-bicycle"></i><span>ВЕЛО</span></div></label>
+                        <label class="tile"><input type="radio" name="tr"><div class="tile-content"><i class="fas fa-bolt"></i><span>ЭЛЕКТРО</span></div></label>
+                        <label class="tile"><input type="radio" name="tr"><div class="tile-content"><i class="fas fa-tools"></i><span>ДОП</span></div></label>
+                    </div>
+                    <div class="input-group"><textarea rows="3" placeholder="ЧТО ПОЛОМАЛОСЬ?"></textarea></div>
+                    <button type="submit" class="btn-main" style="width:100%">ОТПРАВИТЬ МАСТЕРУ</button>
+                </form>
+                <div class="socials">
+                    <a href="https://t.me/твой_ник" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="https://instagram.com/твой_инст" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@твой_тикток" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="viber://chat?number=%2B380962837462"><i class="fab fa-viber"></i></a>
+                    <a href="tel:+380962837462"><i class="fas fa-phone"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop-main-page" class="page">
+        <header><div class="logo">МАГА<span>ЗИН</span></div></header>
+        <button class="btn-back" onclick="showPage('repair')">⬅ НАЗАД В СЕРВИС</button>
+        <div class="category-grid">
+            <div class="cat-card" onclick="openCategories('НОВЫЕ')"><i class="fas fa-box-open"></i><h3>НОВЫЕ ЗАПЧАСТИ</h3></div>
+            <div class="cat-card" onclick="openCategories('Б/У')"><i class="fas fa-recycle"></i><h3>Б/У ДЕТАЛИ</h3></div>
+        </div>
+    </section>
+
+    <section id="cat-list-page" class="page">
+        <header><div class="logo" id="cat-header-title"></div></header>
+        <button class="btn-back" onclick="showPage('shop-main')">⬅ НАЗАД</button>
+        <div class="category-grid" id="main-cats-container"></div>
+    </section>
+
+    <section id="sub-cat-page" class="page">
+        <header><div class="logo" id="sub-cat-header-title"></div></header>
+        <button class="btn-back" onclick="showPage('cat-list')">⬅ НАЗАД К КАТЕГОРИЯМ</button>
+        <div class="category-grid" id="sub-cats-container"></div>
+    </section>
+
+    <section id="product-list-page" class="page">
+        <header><div class="logo" id="product-header-title"></div></header>
+        <button class="btn-back" onclick="goBackToSub()">⬅ НАЗАД</button>
+        <div class="product-grid" id="product-container"></div>
+    </section>
+
+    <script>
+        // Данные для картинок по категориям
+        const categoryImages = {
+            'Шатуны': 'https://images.unsplash.com/photo-1593005517304-18903f66c7cc?q=80&w=2070',
+            'Цепи': 'https://images.unsplash.com/photo-1511994298241-608e28f14f66?q=80&w=2070',
+            'Ротора': 'https://images.unsplash.com/photo-1583244838612-4091605ec682?q=80&w=2070',
+            'Гидравлика': 'https://images.unsplash.com/photo-1621114511210-67c4d7ec666d?q=80&w=2070',
+            'Колеса': 'https://images.unsplash.com/photo-1532298229144-0ee05165237b?q=80&w=2071',
+            'default': 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=2070'
+        };
+
+        const storeData = {
+            'trans': { name: 'Трансмиссия', icon: 'fa-cog', subs: ['Шатуны', 'Звёзды перед', 'Цепи', 'Задний переклюк', 'Монетки', 'Кассеты'] },
+            'brakes': { name: 'Тормоза', icon: 'fa-stop-circle', subs: ['Адаптеры', 'Ротора', 'Механика', 'Гидравлика'] },
+            'steer': { name: 'Рулевое', icon: 'fa-bicycle', subs: ['Рулевые', 'Рули', 'Выносы'] },
+            'wheels': { name: 'Колеса', icon: 'fa-circle-notch', subs: ['Обода', 'Втулки', 'Спицы'] },
+            'acc': { name: 'Аксессуары', icon: 'fa-lightbulb', subs: [] },
+            'items': { name: 'Расходники', icon: 'fa-oil-can', subs: ['Колодки', 'Тросики'] },
+            'forks': { name: 'Вилки', icon: 'fa-level-down-alt', subs: [] }
+        };
+
+        let currentCategoryKey = ''; // Сохраняем категорию для кнопки назад
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id + '-page').classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function openCategories(type) {
+            const container = document.getElementById('main-cats-container');
+            container.innerHTML = '';
+            document.getElementById('cat-header-title').innerHTML = type + ' <span>КАТЕГОРИИ</span>';
+            
+            Object.keys(storeData).forEach(key => {
+                container.innerHTML += `
+                    <div class="cat-card" onclick="openSub('${key}')">
+                        <i class="fas ${storeData[key].icon}"></i>
+                        <h3>${storeData[key].name}</h3>
+                    </div>
+                `;
+            });
+            showPage('cat-list');
+        }
+
+        function openSub(key) {
+            currentCategoryKey = key;
+            const cat = storeData[key];
+            if (cat.subs.length === 0) { openProducts(cat.name); return; }
+
+            const container = document.getElementById('sub-cats-container');
+            container.innerHTML = '';
+            document.getElementById('sub-cat-header-title').innerHTML = cat.name.toUpperCase() + ' <span>ДЕТАЛИ</span>';
+            
+            cat.subs.forEach(s => {
+                container.innerHTML += `
+                    <div class="cat-card" style="padding: 20px;" onclick="openProducts('${s}')">
+                        <h3>${s}</h3>
+                    </div>
+                `;
+            });
+            showPage('sub-cat');
+        }
+
+        function openProducts(name) {
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+            document.getElementById('product-header-title').innerHTML = name.toUpperCase() + ' <span>В НАЛИЧИИ</span>';
+            
+            const img = categoryImages[name] || categoryImages['default'];
+
+            for(let i=1; i<=5; i++) {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <img src="${img}" alt="${name}">
+                        <div class="product-info">
+                            <h4>${name} Pro Series v${i}</h4>
+                            <p style="color:#666">Профессиональная деталь, проверена временем.</p>
+                            <div class="price">${250 * i + 350} грн</div>
+                            <a href="https://t.me/твой_ник" class="buy-btn" target="_blank">ЗАКАЗАТЬ В TG</a>
+                        </div>
+                    </div>
+                `;
+            }
+            showPage('product-list');
+        }
+
+        // Специальная функция для кнопки назад из товаров в подкатегории
+        function goBackToSub() {
+            if (storeData[currentCategoryKey].subs.length === 0) {
+                showPage('cat-list');
+            } else {
+                showPage('sub-cat');
+            }
+        }
+    </script>
+</body>
+</html>
